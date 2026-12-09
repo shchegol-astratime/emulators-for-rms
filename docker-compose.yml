@@ -16,6 +16,8 @@ services:
       PORT: ${DARKSTOREDB_PORT}
       # Адрес роботов, который DarkstoreDB отдаёт RMS; для RMS в Docker — host.docker.internal
       ROBOT_HOST: ${DARKSTOREDB_ROBOT_HOST:-localhost}
+      EXTERNAL_WAREHOUSE_ID: "${EXTERNAL_WAREHOUSE_ID:-999}"
+      INTERNAL_WAREHOUSE_ID: "${INTERNAL_WAREHOUSE_ID:-1}"
     ports:
       - "${DARKSTOREDB_PORT}:${DARKSTOREDB_PORT}"
 
