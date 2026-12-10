@@ -7,6 +7,8 @@ services:
       PORT: ${WMS_PORT}
     ports:
       - "${WMS_PORT}:${WMS_PORT}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
 
   darkstoredb:
     image: ${RMS_DARKSTOREDB_EMULATOR_IMAGE:?задайте образ, например shchegolastratime/rms-darkstoredb-emulator:0.1.0}
@@ -20,6 +22,8 @@ services:
       INTERNAL_WAREHOUSE_ID: "${INTERNAL_WAREHOUSE_ID:-1}"
     ports:
       - "${DARKSTOREDB_PORT}:${DARKSTOREDB_PORT}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
 
 
   gantry:
@@ -32,3 +36,5 @@ services:
     ports:
       - "${GANTRY_PORT}:${GANTRY_PORT}"
       - "${GANTRY_GRPC_PORTS}:${GANTRY_GRPC_PORTS}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
