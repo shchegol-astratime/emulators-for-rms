@@ -38,3 +38,17 @@ services:
       - "${GANTRY_GRPC_PORTS}:${GANTRY_GRPC_PORTS}"
     volumes:
       - /etc/localtime:/etc/localtime:ro
+
+
+  cell:
+    image: ${RMS_FAV_EMULATOR_IMAGE:?задайте образ, например shchegolastratime/rms-robotic-cell-emulator:0.1.0}
+    container_name: cell
+    restart: unless-stopped
+    environment:
+      PORT: ${FAV_PORT}
+      ROBOTS: ${FAV_ROBOTS}
+    ports:
+      - "${FAV_PORT}:${FAV_PORT}"
+      - "${FAV_GRPC_PORTS}:${FAV_GRPC_PORTS}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
