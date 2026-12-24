@@ -41,7 +41,7 @@ services:
 
 
   cell:
-    image: ${RMS_FAV_EMULATOR_IMAGE:?задайте образ, например shchegolastratime/rms-robotic-cell-emulator:0.1.0}
+    image: ${RMS_FAV_EMULATOR_IMAGE:?задайте образ, например shchegolastratime/rms-robotic-cell-emulator:0.1.1}
     container_name: cell
     restart: unless-stopped
     environment:
